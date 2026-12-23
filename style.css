@@ -1,0 +1,76 @@
+*{box-sizing:border-box}
+:root{--paper:#faf9f5;--ink:#222622;--red:#d64a2a;--muted:#706e66;--rule:#deddd4;color:var(--ink);background:var(--paper);font:16px/1.7 system-ui,sans-serif}
+.dark{--paper:#191c1b;--ink:#eeeae1;--red:#ff7855;--muted:#aaa99e;--rule:#383b38;color-scheme:dark}
+body{max-width:1040px;padding:0 36px;margin:auto;overflow-wrap:anywhere}
+a{text-decoration:none;color:inherit}
+a:hover,span,sup,[aria-current],article a{color:var(--red)}
+code span{color:inherit}
+button,input,select,dialog{font:inherit;background:var(--paper);color:inherit;border:none}
+button,select,article img{cursor:pointer}
+button{display:grid;place-items:center;padding:7px}
+header,footer,nav,.brand,.hero,.bar,.row,.next,form{display:flex;align-items:center}
+header,footer{gap:14px;height:88px;font-size:15px}
+header{border-bottom:1px solid var(--rule)}
+.brand{font-weight:800;gap:10px;letter-spacing:-1px;font-size:23px;margin-right:auto}
+nav{gap:32px;margin-right:14px}
+main{padding-top:42px}
+.hero{position:relative;min-height:246px;margin-bottom:36px}
+.hero div{z-index:1}
+.art{position:absolute;right:0;width:55%;bottom:14px}
+label,time,small,sup,h3{font:13px/1.6 ui-monospace,monospace;color:var(--muted)}
+label{letter-spacing:.09em}
+h1,h2,h3,strong{margin:0}
+h1{font:700 44px/1.32 Georgia,"Songti SC","Noto Serif CJK SC",serif;margin:14px 0 24px}
+.hero h1{font-size:clamp(40px,5vw,60px);letter-spacing:.04em;margin-bottom:10px}
+.hero p{margin:0;color:var(--muted)}
+h2{font-size:22px}
+sup{font-size:12px;color:var(--red)}
+.bar,.next,form{justify-content:space-between}
+.bar{padding-bottom:15px;border-bottom:1.5px solid}
+select{font-size:14px;padding:6px}
+.year{display:grid;grid-template-columns:16% 1fr}
+h3{font:italic 30px Georgia;padding-top:14px}
+.row{gap:25px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.row svg{width:14px;color:var(--muted)}
+.row:hover svg,button:hover{color:var(--red)}
+strong{font-weight:530;font-size:17px;flex:1}
+.topics{display:flex;gap:14px;flex-wrap:wrap}
+.topics a{border:1px solid var(--rule);border-radius:30px;padding:6px 16px}
+section[id]{margin-top:52px;scroll-margin:18px}
+.reading{display:flex;gap:6%;align-items:flex-start}
+article{width:min(100%,730px);min-width:0;line-height:1.98;font-size:17px}
+article h1:not(:first-of-type),article h2{font:700 25px/1.4 system-ui;margin:38px 0 14px}
+article h3{font:600 20px system-ui;color:inherit}
+aside{position:sticky;top:28px;width:190px;max-height:80vh;overflow:auto;font-size:14px;border-left:1px solid var(--rule);padding-left:18px;flex:none}
+aside a{display:block;color:var(--muted);margin-top:10px}
+img,article svg{max-width:100%}
+table,pre{display:block;overflow:auto}
+td,th{border:1px solid var(--rule);padding:5px 12px}
+pre{background:#101721;color:#e6edf3;padding:18px;border-radius:9px;font:14px/1.7 monospace}
+pre button{float:right;background:none;font-size:12px}
+blockquote{border-left:3px solid var(--red);padding-left:18px;margin-left:0;color:var(--muted)}
+.next,footer{margin-top:60px;border-top:1px solid var(--rule);padding-top:20px;font-size:14px;gap:18px}
+.next a:last-child{text-align:right}
+footer{color:var(--muted);padding-top:0}
+footer a:first-child{margin-left:auto}
+dialog{width:min(92%,640px);border-radius:10px;padding:22px}
+dialog:has(img){width:fit-content;max-width:96vw}
+dialog::backdrop{background:#15171388}
+input{flex:1;min-width:0;padding:8px}
+#results{max-height:60vh;overflow:auto}
+#results a{display:block;padding:12px;border-top:1px solid var(--rule)}
+[hidden]{display:none}
+@media(max-width:800px){
+aside{display:none}.hero{min-height:210px}.art{width:46%}body{padding:0 22px}
+}
+@media(max-width:640px){
+header{gap:5px;height:70px;font-size:14px}nav{gap:14px;margin-right:3px}.brand{font-size:18px;gap:4px}.brand svg{width:28px}button{padding:4px}
+main{padding-top:28px}.hero{display:block;margin-bottom:26px}.art{position:static;width:94%;display:block;margin:-12px 0 0 auto}
+h1{font-size:32px}.year{display:block}h3{font-size:24px}.row{gap:12px;padding:14px 0}.row svg{display:none}strong{font-size:16px}small,time{font-size:12px}
+}
+@media(max-width:370px){body{padding:0 14px}.brand svg{display:none}}
+.archive{font-size:15px}
+.empty{color:var(--muted);margin:32px 0}
+@media(max-width:440px){nav{gap:10px;margin-right:0}.brand{font-size:16px}.brand svg{display:none}header{font-size:13px}}
+pre:has(.language-mermaid){background:#fff;text-align:center;padding:8px}
+.language-mermaid svg{height:auto;max-width:100%}
