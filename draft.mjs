@@ -1,3 +1,4 @@
+import {prepare} from './assets.mjs'
 import {checkPrivacy} from './privacy.mjs'
 import fs from 'node:fs'
 import {execFileSync} from 'node:child_process'
@@ -15,9 +16,11 @@ try{
  for(const f of ['style.css','client.js'])fs.copyFileSync(f,work+'/'+f)
  fs.symlinkSync(fs.realpathSync('node_modules'),work+'/node_modules','dir')
  fs.mkdirSync(work+'/content/notes',{recursive:true})
+ const note=await prepare(raw,fs.realpathSync(".drafts"),fs.realpathSync(".drafts/"+slug+".md"),slug)
+ note.save(work+"/content")
  const {draft,publish,...fields}=meta
  fields.title='【预览】'+fields.title
- fs.writeFileSync(work+'/content/notes/'+slug+'.md','---\n'+yaml.stringify(fields)+'---\n'+raw.slice(head[0].length),{flag:'wx'})
+ fs.writeFileSync(work+'/content/notes/'+slug+'.md','---\n'+yaml.stringify(fields)+'---\n'+note.raw.slice(head[0].length),{flag:'wx'})
  execFileSync(process.execPath,[fs.realpathSync('build.mjs')],{cwd:work,stdio:'inherit'})
  if(fs.existsSync('.drafts/mermaid.min.js')){
   fs.copyFileSync('.drafts/mermaid.min.js',work+'/dist/mermaid.min.js')

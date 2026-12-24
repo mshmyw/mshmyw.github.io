@@ -1,0 +1,4 @@
+interface:
+  display_name: "山间手记发布"
+  short_description: "预览 Obsidian 文章，演练首次发布、更新和下架并核对部署结果"
+  default_prompt: "用 $blog-publish 在本地预览指定文章，检查隐私、资源与 Mermaid 图，不推送。"

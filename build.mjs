@@ -1,3 +1,4 @@
+import {publishAssets} from './assets.mjs'
 import {checkPrivacy} from './privacy.mjs'
 import fs from 'node:fs'
 import MarkdownIt from 'markdown-it'
@@ -83,6 +84,7 @@ page('topics','分类',`<h1>文章分类<span>。</span></h1><div class="topics"
 page('about','关于',`<section class="hero"><div><label>ABOUT　/　关于</label><h1>你好，我是<br>mshmyw<span>。</span></h1></div>${art}</section><article><h2>关于山间手记</h2><p>这里收录了我写代码时留下的笔记，也有读书摘记和生活随笔。你可以从<a href="/topics/">分类</a>里挑一个感兴趣的话题，或按下 / 搜索全文。</p><p>旧文章保留了写作时的技术背景，阅读时请留意发布日期。</p><a href="https://github.com/mshmyw">在 GitHub 上找到我 ↗</a></article>`)
 for(const list of [history,current]) for(const [i,p] of list.entries()){
  const tokens=md.parse(p.body,{})
+ await publishAssets(tokens,p.route.split("/").pop())
  const toc=tokens.flatMap((t,j)=>t.type==='heading_open'&&['h1','h2','h3'].includes(t.tag)?[`<a href="#${encodeURIComponent(t.attrGet('id'))}">${e(tokens[j+1].content)}</a>`]:[])
  const html=md.renderer.render(tokens,md.options,{})
  const link=(post,text)=>post?`<a href="${url(post)}">${text}<br>${e(post.title)}</a>`:'<div></div>'

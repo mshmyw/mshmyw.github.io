@@ -1,3 +1,4 @@
+import {prepare} from './assets.mjs'
 import os from 'node:os'
 import {checkPrivacy} from './privacy.mjs'
 import fs from 'node:fs'
@@ -10,8 +11,11 @@ const raw=fs.readFileSync(file,'utf8')
 checkPrivacy(raw,'导入文档')
 const m=yaml.parse(raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1]||'')
 if(m?.publish!==true||m.draft!==false||!m.title||typeof m.slug!=='string'||!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(m.slug))throw Error('需要 title、英文 slug、publish: true、draft: false')
-if(/\[\[|!\[[^\]]*\]\((?!https:\/\/)|BEGIN .*PRIVATE KEY|SUBID=/i.test(raw))throw Error('请人工处理内部链接、本地图片或敏感字段')
+if(/BEGIN .*PRIVATE KEY|SUBID=/i.test(raw))throw Error("请处理敏感字段")
 fs.mkdirSync('content/notes',{recursive:true})
 const out='content/notes/'+m.slug+'.md'
-fs.writeFileSync(out,raw,{flag:process.argv[3]==='--update'?'w':'wx'})
+if(fs.existsSync(out)&&process.argv[3]!=="--update")throw Error("文章已存在，请使用 --update")
+const note=await prepare(raw,root,file,m.slug)
+note.save("content")
+fs.writeFileSync(out,note.raw,{flag:process.argv[3]==="--update"?"w":"wx"})
 console.log('仅复制到本地，请审核后提交',out)
